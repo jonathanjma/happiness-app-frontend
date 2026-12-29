@@ -33,7 +33,7 @@ export default function Wrapped() {
     return `${date.getMonth() + 1}/${date.getDate()}`;
   };
 
-  const wrappedYear = 2025;
+  const wrappedYear = 2026;
 
   const normalizeDateForEntryLookup = (dateString: string) => {
     // Backend timestamps typically include a time; keep this robust for YYYY-MM-DD.
@@ -192,9 +192,15 @@ export default function Wrapped() {
               What Made You Happy
             </div>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-gray-800">
-              {happy.slice(0, 3).map((x) => (
-                <li key={x}>{x}</li>
-              ))}
+              {happy.length > 0 ?
+                <>
+                  {
+                    happy.slice(0, 3).map((x) => (
+                      <li key={x}>{x}</li>
+                    ))
+                  }
+                </> : <li>You had no happiness entries greater than 7.5 this year :-(</li>
+              }
             </ul>
           </div>
 
@@ -203,13 +209,19 @@ export default function Wrapped() {
               What Made You Sad
             </div>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-gray-800">
-              {sad.slice(0, 3).map((x) => (
-                <li key={x}>{x}</li>
-              ))}
+              {sad.length > 0 ?
+                <>
+                  {
+                    sad.slice(0, 3).map((x) => (
+                      <li key={x}>{x}</li>
+                    ))
+                  }
+                </> : <li>You had no happiness entries less than 4.5 this year :-)</li>
+              }
             </ul>
           </div>
         </div>
-      </Card>
+      </Card >
     );
   };
 
