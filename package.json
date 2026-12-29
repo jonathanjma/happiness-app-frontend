@@ -2,6 +2,9 @@
   "name": "happiness-app",
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": "26.x"
+  },
   "scripts": {
     "dev": "vite --host",
     "build": "tsc && vite build",
